@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Power Central 7</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+
+<style>
+
+body{
+margin:0;
+overflow:hidden;
+font-family:Arial;
+background:url("background.jpg") no-repeat center center fixed;
+background-size:cover;
+}
+
+/* progress bar */
+
+#progressBox{
+position:absolute;
+top:80px;
+left:50%;
+transform:translateX(-50%);
+width:70%;
+height:40px;
+background:#ffffff55;
+border-radius:40px;
+overflow:hidden;
+}
+
+#bar{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#ffd700,#ff9900);
+border-radius:40px;
+transition:width .3s;
+}
+
+/* horse */
+
+#horse{
+position:absolute;
+bottom:120px;
+left:-200px;
+width:200px;
+transition:left .5s linear;
+}
+
+/* lightning */
+
+#lightning{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:white;
+opacity:0;
+pointer-events:none;
+}
+
+/* button */
+
+#btn{
+position:absolute;
+bottom:50px;
+left:50%;
+transform:translateX(-50%);
+font-size:40px;
+padding:30px 80px;
+border:none;
+border-radius:20px;
+background:#ffd400;
+box-shadow:0 8px 0 #caa500;
+}
+
+#btn:active{
+transform:translateX(-50%) scale(.95);
+}
+
+/* fireworks */
+
+.fire{
+position:absolute;
+width:10px;
+height:10px;
+background:yellow;
+border-radius:50%;
+animation:boom 1s forwards;
+}
+
+@keyframes boom{
+0%{transform:scale(1)}
+100%{transform:scale(20);opacity:0}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="progressBox">
+<div id="bar"></div>
+</div>
+
+<img id="horse" src="horse.png">
+
+<div id="lightning"></div>
+
+<button id="btn">TIẾP MÃ LỰC</button>
+
+<audio id="music" src="music.mp3" loop></audio>
+<audio id="gallop" src="gallop.mp3"></audio>
+
+<script>
+
+let power=0
+let max=100
+
+let bar=document.getElementById("bar")
+let horse=document.getElementById("horse")
+let lightning=document.getElementById("lightning")
+let music=document.getElementById("music")
+let gallop=document.getElementById("gallop")
+
+document.getElementById("btn").onclick=()=>{
+
+music.play()
+
+power+=1
+if(power>max) power=max
+
+let percent=(power/max)*100
+
+bar.style.width=percent+"%"
+
+let screen=window.innerWidth
+let pos=(screen+200)*(percent/100)-200
+
+horse.style.left=pos+"px"
+
+gallop.currentTime=0
+gallop.play()
+
+if(percent>85){
+flash()
+}
+
+if(percent>=100){
+fireworks()
+}
+
+}
+
+/* lightning */
+
+function flash(){
+
+lightning.style.opacity=0.9
+
+setTimeout(()=>{
+lightning.style.opacity=0
+},80)
+
+}
+
+/* fireworks */
+
+function fireworks(){
+
+for(let i=0;i<50;i++){
+
+let f=document.createElement("div")
+f.className="fire"
+
+f.style.left=Math.random()*window.innerWidth+"px"
+f.style.top=Math.random()*window.innerHeight+"px"
+
+document.body.appendChild(f)
+
+setTimeout(()=>f.remove(),1000)
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
